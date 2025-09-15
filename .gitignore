@@ -5,7 +5,7 @@ target
 *.txt
 test.bin
 *bin.*.bin
-
+Cargo.lock
 
 # fuzzing files
 corpus
