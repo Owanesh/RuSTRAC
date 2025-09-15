@@ -33,10 +33,8 @@ Run the CLI tool to see available commands:
 ./target/release/dtw-tools --help
 ```
 
-Align two example traces (replace with your files):
-
 ```sh
-./target/release/dtw-tools dtw --input1 trace1.txt --input2 trace2.txt --output result.txt
+./target/release/dtw-tools dtw trace1.txt trace2.txt 
 ```
 
 For development or quick testing:
