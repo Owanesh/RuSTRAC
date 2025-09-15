@@ -1,8 +1,8 @@
 extern crate anyhow;
 extern crate clap;
 extern crate dtw as dtw_core;
-extern crate termcolor;
 extern crate dtw_tools;
+extern crate termcolor;
 
 use clap::Parser;
 use dtw_core::parsing::TraceEncoder;
@@ -79,8 +79,8 @@ fn split_by_reg(reg: &String, text: &String, cleaner: CleanerArg) -> Vec<String>
         Some(arg) => {
             let re = regex::Regex::new(arg).unwrap();
             Some(re)
-        },
-        None => None
+        }
+        None => None,
     };
     re.split(text).for_each(|x| {
         // Now we clean x if
@@ -92,18 +92,20 @@ fn split_by_reg(reg: &String, text: &String, cleaner: CleanerArg) -> Vec<String>
                     // Get the group of the arg.cleaner_extract
                     match m {
                         Some(_) => {
-                            let g = cleanerre.captures(x).unwrap()
-                            .get(cleaner.cleaner_extract.or(Some(0)).unwrap()).unwrap().as_str();
+                            let g = cleanerre
+                                .captures(x)
+                                .unwrap()
+                                .get(cleaner.cleaner_extract.or(Some(0)).unwrap())
+                                .unwrap()
+                                .as_str();
                             vec.push(g.to_string());
-                        },
-                        None => vec.push(x.to_string())
+                        }
+                        None => vec.push(x.to_string()),
                     }
                 }
-                
-            },
-            None => vec.push(x.to_string())
+            }
+            None => vec.push(x.to_string()),
         }
-        
     });
     vec
 }
@@ -125,7 +127,6 @@ fn main() {
     log::debug!("Separating by {:?}", args.io().separator);
     let trace1 = split_by_reg(&args.io().separator, &trace1, args.io().cleaner.clone());
     let trace2 = split_by_reg(&args.io().separator, &trace2, args.io().cleaner.clone());
-
 
     // Swap if they are larger
     log::debug!("Generating bin traces");
@@ -151,14 +152,8 @@ fn main() {
     let n1clone = name1;
     let n2clone = name2;
 
-    let _ = encoder.create_bin(
-        trace1,
-        PathBuf::from(format!("{}.trace.bin", name1)),
-    );
-    let _ = encoder.create_bin(
-        trace2,
-        PathBuf::from(format!("{}.trace.bin", name2)),
-    );
+    let _ = encoder.create_bin(trace1, PathBuf::from(format!("{}.trace.bin", name1)));
+    let _ = encoder.create_bin(trace2, PathBuf::from(format!("{}.trace.bin", name2)));
 
     log::debug!("Runnning DTW");
 
@@ -174,8 +169,6 @@ fn main() {
     // Load the bins as MMAP
     let r1 = encoder.deserialize(PathBuf::from(format!("{}.trace.bin", name1)));
     let r2 = encoder.deserialize(PathBuf::from(format!("{}.trace.bin", name2)));
-
-    
 
     let (distance, wp) = args.run(r1, r2, distance);
 
@@ -218,7 +211,6 @@ fn main() {
 
             let r1 = encoder.deserialize(PathBuf::from(format!("{}.trace.bin", name1)));
             let r2 = encoder.deserialize(PathBuf::from(format!("{}.trace.bin", name2)));
-                 
 
             for (i1, i2) in tr1p.iter().rev().zip(tr2p.iter().rev()) {
                 match (i1, i2) {

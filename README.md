@@ -4,8 +4,46 @@ Reimplementation of STRAC in Rust.
 
 ## How to use it
 
-- Download the binary that better suits you from the release page. Then run `dtw-tools --help`.
-- Run `cargo run...`
+### Quickstart
+
+You can either **download a prebuilt binary** from the [release page](https://github.com/Jacarte/RuSTRAC/releases) and run it directly, or build from source.
+
+#### Option 1: Download prebuilt binary
+
+1. Go to the [Releases](https://github.com/Jacarte/RuSTRAC/releases) page.
+2. Download the binary for your platform.
+3. Run it:
+	```sh
+	./dtw-tools --help
+	```
+
+#### Option 2: Build from source
+
+Clone the repository and build the project:
+
+```sh
+git clone https://github.com/Jacarte/RuSTRAC.git
+cd RuSTRAC
+cargo build --release
+```
+
+Run the CLI tool to see available commands:
+
+```sh
+./target/release/dtw-tools --help
+```
+
+Align two example traces (replace with your files):
+
+```sh
+./target/release/dtw-tools dtw --input1 trace1.txt --input2 trace2.txt --output result.txt
+```
+
+For development or quick testing:
+
+```sh
+cargo run --bin dtw-tools -- --help
+```
 
 ## Compiling and testing
 
