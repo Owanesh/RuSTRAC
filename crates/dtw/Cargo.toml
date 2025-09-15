@@ -9,13 +9,13 @@ authors = ["Jacarte <jacarte9212@gmail.com>"]
 
 # wasmtime as a dep
 [dependencies]
-byteorder = "1.4.3"
+byteorder = "1.5.0"
 log = { workspace = true }
 regex = {  workspace = true }
 
 [dev-dependencies]
-criterion = "0.4.0"
-rand = "0.8.5"
+criterion = "0.7.0"
+rand = "0.9.2"
 
 [[bench]]
 name = "dtws"
@@ -23,7 +23,7 @@ harness = false
 
 
 [target.'cfg(unix)'.dependencies]
-rustix = { version = "0.37.13", features = ["mm"] }
+rustix = { version = "1.1.2", features = ["mm"] }
 
 
 [features]

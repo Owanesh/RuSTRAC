@@ -2,6 +2,7 @@
 name = "dtw-tools"
 version = "0.0.1"
 description = "CLI Tools for working with DTW"
+edition = "2021"
 
 [workspace]
 members = [
@@ -11,17 +12,17 @@ members = [
 
 
 [workspace.dependencies]
-clap = { version = "4.0.0", features = ["derive"] }
-env_logger = "0.9"
-anyhow = "1.0.58"
-log = "0.4.17"
-regex = "1.8.4"
+clap = { version = "4.5.47", features = ["derive"] }
+env_logger = "0.11"
+anyhow = "1.0.99"
+log = "0.4.28"
+regex = "1.11.2"
 
 [dependencies]
 clap = { workspace = true }
 env_logger = { workspace = true }
 dtw = { path = "crates/dtw" }
-termcolor = "1.2.0"
+termcolor = "1.4.1"
 anyhow = { workspace = true }
 atty = "0.2"
 log = { workspace = true }
