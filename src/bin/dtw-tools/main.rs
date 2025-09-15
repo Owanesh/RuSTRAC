@@ -148,16 +148,16 @@ fn main() {
         (trace1, trace2, name1, name2)
     };
 
-    let n1clone = name1.clone();
-    let n2clone = name2.clone();
+    let n1clone = name1;
+    let n2clone = name2;
 
     let _ = encoder.create_bin(
         trace1,
-        PathBuf::from(format!("{}.trace.bin", name1.clone())),
+        PathBuf::from(format!("{}.trace.bin", name1)),
     );
     let _ = encoder.create_bin(
         trace2,
-        PathBuf::from(format!("{}.trace.bin", name2.clone())),
+        PathBuf::from(format!("{}.trace.bin", name2)),
     );
 
     log::debug!("Runnning DTW");

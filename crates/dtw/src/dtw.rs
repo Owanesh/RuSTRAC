@@ -169,7 +169,7 @@ impl STRACDistance {
 }
 
 impl<'a> StandardDTW<'a> {
-    pub fn new(distance: &'a dyn Distance) -> StandardDTW {
+    pub fn new(distance: &'a dyn Distance) -> StandardDTW<'a> {
         StandardDTW { distance }
     }
 }
@@ -244,7 +244,7 @@ pub struct UnsafeDTW<'a> {
 }
 
 impl<'a> UnsafeDTW<'a> {
-    pub fn new(distance: &'a dyn Distance) -> UnsafeDTW {
+    pub fn new(distance: &'a dyn Distance) -> UnsafeDTW<'a> {
         UnsafeDTW { distance }
     }
 }
@@ -290,7 +290,7 @@ pub struct FixedDTW<'a> {
 }
 
 impl<'a> FixedDTW<'a> {
-    pub fn new(distance: &'a dyn Distance) -> FixedDTW {
+    pub fn new(distance: &'a dyn Distance) -> FixedDTW<'a> {
         FixedDTW { distance }
     }
 }

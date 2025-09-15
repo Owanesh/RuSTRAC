@@ -1,6 +1,7 @@
 // use criterion::measurement::*;
 use criterion::*;
 use dtw::dtw::*;
+use rand::Rng;
 use std::time::Duration;
 
 fn bench_dtws(c: &mut Criterion) {
@@ -11,8 +12,9 @@ fn bench_dtws(c: &mut Criterion) {
         b.iter_custom(|iters| {
             let mut cumulative_duration = Duration::new(0, 0);
             // Create two arrays full of random elements
-            let x: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
-            let y: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
+            let mut rng = rand::rng();
+            let x: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
+            let y: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
 
             for _ in 0..iters {
                 let start = std::time::Instant::now();
@@ -32,8 +34,9 @@ fn bench_dtws(c: &mut Criterion) {
         b.iter_custom(|iters| {
             let mut cumulative_duration = Duration::new(0, 0);
             // Create two arrays full of random elements
-            let x: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
-            let y: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
+            let mut rng = rand::rng();
+            let x: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
+            let y: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
 
             for _ in 0..iters {
                 let start = std::time::Instant::now();
@@ -54,8 +57,9 @@ fn bench_dtws(c: &mut Criterion) {
         b.iter_custom(|iters| {
             let mut cumulative_duration = Duration::new(0, 0);
             // Create two arrays full of random elements
-            let x: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
-            let y: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
+            let mut rng = rand::rng();
+            let x: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
+            let y: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
 
             for _ in 0..iters {
                 let start = std::time::Instant::now();
@@ -75,8 +79,9 @@ fn bench_dtws(c: &mut Criterion) {
         b.iter_custom(|iters| {
             let mut cumulative_duration = Duration::new(0, 0);
             // Create two arrays full of random elements
-            let x: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
-            let y: Vec<usize> = (0..1000).map(|_| rand::random()).collect();
+            let mut rng = rand::rng();
+            let x: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
+            let y: Vec<usize> = (0..1000).map(|_| rng.random::<u64>() as usize).collect();
 
             for _ in 0..iters {
                 let start = std::time::Instant::now();
